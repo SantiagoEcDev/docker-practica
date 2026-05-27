@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  mysql-db:
+    image: mysql
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+    ports:
+      - "3306:3306"
+    networks:
+      - app-network
+
+  webserver:
+    image: nginx
+    container_name: webserver
+    ports:
+      - "80:80"
+    networks:
+      - app-network
+
+  nodeapp:
+    image: node
+    container_name: nodeapp
+    tty: true
+    stdin_open: true
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
